@@ -14,11 +14,7 @@ permit (
 
 // Small refunds: the customer's identity was verified in the last hour.
 @id("small_refund")
-permit (
-    principal,
-    action == Support::Action::"IssueRefund",
-    resource
-)
+permit (principal, action == Support::Action::"IssueRefund", resource)
 when { context.input.amount <= 100 }
 when temporal {
     formerly within 1h Support::Action::"VerifyIdentity"::response{
@@ -27,8 +23,7 @@ when temporal {
     }
 };
 
-// Larger refunds: a manager approved this order in the last hour, and the
-// approval has not been revoked since.
+// Larger refunds: a manager approved this order today.
 @id("approved_refund")
 permit (
     principal,
@@ -37,9 +32,9 @@ permit (
 )
 when { context.input.amount <= 1000 }
 when temporal {
-    !Support::Action::"RevokeApproval"::response{ input.order: context.input.order }
-    since within 1h
-    Support::Action::"ApproveRefund"::response{ input.order: context.input.order }
+    formerly within 24h Support::Action::"ApproveRefund"::response{
+        input.order: context.input.order
+    }
 };
 
 // Never refund the same order twice in a day.
