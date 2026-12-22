@@ -1,0 +1,34 @@
+name: Projections
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  DOGWOOD_CLI: 1.2.1
+jobs:
+  projections:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # trust: true below runs the pull request's code
+      - uses: actions/cache@v6
+        id: dogwood
+        with:
+          path: ~/.cargo/bin/dogwood
+          key: dogwood-cli-${{ runner.os }}-${{ env.DOGWOOD_CLI }}
+      - if: steps.dogwood.outputs.cache-hit != 'true'
+        run: cargo install --locked "dogwood-cli@$DOGWOOD_CLI"
+      - run: python3 tests/test_probe.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: .github/projections/policy-behaviour/renderer
+      - uses: githubnext/projections@v0
+        with:
+          trust: true
+          fail-on-error: true

@@ -1,0 +1,17 @@
+{
+  "namespace": "Support",
+  "maxEvents": 2,
+  "gaps": { "10 min": 600, "2 h": 7200, "30 h": 108000 },
+  "events": {
+    "identity verified": { "action": "VerifyIdentity", "input": {}, "output": { "verified": true } },
+    "refund approved": { "action": "ApproveRefund", "input": {}, "output": {} },
+    "approval revoked": { "action": "RevokeApproval", "input": {}, "output": {} },
+    "refund issued": { "action": "IssueRefund", "input": { "amount": 50 }, "output": {} }
+  },
+  "requests": {
+    "Refund $50": { "action": "IssueRefund", "input": { "amount": 50 } },
+    "Refund $200": { "action": "IssueRefund", "input": { "amount": 200 } },
+    "Refund $800": { "action": "IssueRefund", "input": { "amount": 800 } },
+    "Refund $5000": { "action": "IssueRefund", "input": { "amount": 5000 } }
+  }
+}

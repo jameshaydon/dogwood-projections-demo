@@ -1,0 +1,25 @@
+{
+  "id": "policy-english",
+  "title": "Policy in English",
+  "extractor": {
+    "command": [
+      "python3",
+      ".github/projections/policy-english/extract.py"
+    ],
+    "sources": [
+      ".github/projections/policy-english/extract.py",
+      "tools/dogwood_projections"
+    ],
+    "access": "files"
+  },
+  "inputs": {
+    "policy": "policy/refunds.dw",
+    "schema": "policy/schema.cedarschema"
+  },
+  "renderer": "text-diff",
+  "presentation": {
+    "rendererOptions": {
+      "textDiffLayout": "unified"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+namespace Support {
+  entity Gateway;
+  entity Agent = { id: String };
+
+  type OrderInput = { order: String };
+  type VerifyOutput = { verified: Bool };
+  type RefundInput = { order: String, amount: Long };
+  type Empty = {};
+
+  action "ReadOrder" appliesTo {
+    principal: [Agent], resource: [Gateway],
+    context: { input: OrderInput, output?: Empty }
+  };
+  action "VerifyIdentity" appliesTo {
+    principal: [Agent], resource: [Gateway],
+    context: { input: OrderInput, output?: VerifyOutput }
+  };
+  action "ApproveRefund" appliesTo {
+    principal: [Agent], resource: [Gateway],
+    context: { input: OrderInput, output?: Empty }
+  };
+  action "RevokeApproval" appliesTo {
+    principal: [Agent], resource: [Gateway],
+    context: { input: OrderInput, output?: Empty }
+  };
+  action "IssueRefund" appliesTo {
+    principal: [Agent], resource: [Gateway],
+    context: { input: RefundInput, output?: Empty }
+  };
+}

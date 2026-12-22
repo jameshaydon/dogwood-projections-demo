@@ -1,0 +1,9 @@
+{
+  "format": "projections.renderer",
+  "version": 0,
+  "name": "policy-behaviour",
+  "title": "Policy behaviour",
+  "handles": [],
+  "comparisonModes": ["diff"],
+  "build": {"command": ["npm", "run", "build"], "output": "dist"}
+}

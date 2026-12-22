@@ -1,0 +1,30 @@
+{
+  "id": "policy-behaviour",
+  "title": "Policy behaviour",
+  "extractor": {
+    "command": [
+      "python3",
+      ".github/projections/policy-behaviour/extract.py"
+    ],
+    "sources": [
+      ".github/projections/policy-behaviour/extract.py",
+      "tools/dogwood_projections"
+    ],
+    "access": "files"
+  },
+  "inputs": {
+    "policy": "policy/refunds.dw",
+    "schema": "policy/schema.cedarschema",
+    "probes": "policy/probes.json"
+  },
+  "renderer": {
+    "sources": [
+      ".github/projections/policy-behaviour/renderer/src",
+      ".github/projections/policy-behaviour/renderer/package.json",
+      ".github/projections/policy-behaviour/renderer/renderer.json",
+      ".github/projections/policy-behaviour/renderer/vite.config.ts",
+      ".github/projections/policy-behaviour/renderer/tsconfig.json"
+    ],
+    "source": ".github/projections/policy-behaviour/renderer"
+  }
+}

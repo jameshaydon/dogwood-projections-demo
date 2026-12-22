@@ -1,0 +1,56 @@
+// What the customer-support agent may do about refunds.
+
+@id("lookups")
+permit (
+    principal,
+    action in [
+        Support::Action::"ReadOrder",
+        Support::Action::"VerifyIdentity",
+        Support::Action::"ApproveRefund",
+        Support::Action::"RevokeApproval"
+    ],
+    resource
+);
+
+// Small refunds: the customer's identity was verified in the last hour.
+@id("small_refund")
+permit (
+    principal,
+    action == Support::Action::"IssueRefund",
+    resource
+)
+when { context.input.amount <= 100 }
+when temporal {
+    formerly within 1h Support::Action::"VerifyIdentity"::response{
+        input.order: context.input.order,
+        output.verified: true
+    }
+};
+
+// Larger refunds: a manager approved this order in the last hour, and the
+// approval has not been revoked since.
+@id("approved_refund")
+permit (
+    principal,
+    action == Support::Action::"IssueRefund",
+    resource
+)
+when { context.input.amount <= 1000 }
+when temporal {
+    !Support::Action::"RevokeApproval"::response{ input.order: context.input.order }
+    since within 1h
+    Support::Action::"ApproveRefund"::response{ input.order: context.input.order }
+};
+
+// Never refund the same order twice in a day.
+@id("no_double_refund")
+forbid (
+    principal,
+    action == Support::Action::"IssueRefund",
+    resource
+)
+when temporal {
+    formerly within 24h Support::Action::"IssueRefund"::response{
+        input.order: context.input.order
+    }
+};

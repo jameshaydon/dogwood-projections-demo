@@ -1,0 +1,26 @@
+{
+  "id": "policy-structure",
+  "title": "Policy structure",
+  "extractor": {
+    "command": [
+      "python3",
+      ".github/projections/policy-structure/extract.py"
+    ],
+    "sources": [
+      ".github/projections/policy-structure/extract.py",
+      "tools/dogwood_projections"
+    ],
+    "access": "files"
+  },
+  "inputs": {
+    "policy": "policy/refunds.dw",
+    "schema": "policy/schema.cedarschema"
+  },
+  "renderer": "graph-horizontal",
+  "presentation": {
+    "rendererOptions": {
+      "icon": "/data/icon",
+      "subtitle": "/data/says"
+    }
+  }
+}
